@@ -1,0 +1,6 @@
+{
+  "name": "PseudoCuders AI",
+  "description": "An Autonomous Code Review & Self-Healing Engineering Platform that acts as an AI software engineer to analyze, review, test, and automatically patch source code repositories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

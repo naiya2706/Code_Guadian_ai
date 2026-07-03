@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cyber-lime: #ccff00;
+  --color-cyber-dark: #08090c;
+  --color-cyber-gray: #121620;
+  --color-cyber-green-bg: rgba(204, 255, 0, 0.08);
+}
+
+@layer base {
+  body {
+    background-color: #060709;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(204, 255, 0, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(204, 255, 0, 0.25);
+}
+
+/* Frosted Cyber Dismiss / Terminal Panels */
+.glass-panel {
+  background: rgba(18, 22, 32, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.glass-panel-lime {
+  background: rgba(18, 22, 32, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(204, 255, 0, 0.15);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(204, 255, 0, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(18, 22, 32, 0.85);
+  border-color: rgba(204, 255, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(204, 255, 0, 0.03),
+    inset 0 1px 0 rgba(204, 255, 0, 0.1);
+}
+
+.terminal-line {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom syntax helper styling */
+.syntax-keyword { color: #ccff00; font-weight: 500; }
+.syntax-func { color: #38bdf8; }
+.syntax-string { color: #34d399; }
+.syntax-comment { color: #64748b; font-style: italic; }
+.syntax-number { color: #ccff00; }
+
+/* Custom Cursor global hide on valid pointer desktop devices */
+@media (pointer: fine) {
+  body, button, a, input, textarea, select, [role="button"], [role="tab"] {
+    cursor: none !important;
+  }
+}
+
+/* Custom Indeterminate Progress Bar */
+@keyframes indeterminateProgress {
+  0% {
+    left: -40%;
+    width: 40%;
+  }
+  50% {
+    left: 60%;
+    width: 45%;
+  }
+  100% {
+    left: 100%;
+    width: 0%;
+  }
+}
+
+.animate-indeterminate-progress {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, #ccff00 50%, transparent 100%);
+  box-shadow: 0 0 12px #ccff00, 0 0 6px #ccff00;
+  animation: indeterminateProgress 1.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prism Syntax Theme Token Overrides */
+.token.comment, .token.prolog, .token.doctype, .token.cdata {
+  color: var(--prism-comment, #64748b) !important;
+  font-style: italic;
+}
+.token.punctuation {
+  color: var(--prism-punctuation, #94a3b8) !important;
+}
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted {
+  color: var(--prism-number, #ccff00) !important;
+}
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted {
+  color: var(--prism-string, #38bdf8) !important;
+}
+.token.operator, .token.entity, .token.url {
+  color: var(--prism-operator, #cbd5e1) !important;
+}
+.token.atrule, .token.attr-value, .token.keyword {
+  color: var(--prism-keyword, #ccff00) !important;
+  font-weight: bold;
+}
+.token.function, .token.class-name {
+  color: var(--prism-function, #a3e635) !important;
+}
+.token.regex, .token.important, .token.variable {
+  color: var(--prism-variable, #ccff00) !important;
+}
+
